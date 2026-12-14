@@ -21,13 +21,13 @@ interface Member {
 const leaders = Object.values(import.meta.glob<Member>('../content/team/*.json', { eager: true, import: 'default' }))
   .sort((a, b) => a.order - b.order);
 
-// Our educators, in room order: babies, toddlers, preschool, then anyone who works across rooms (no href).
-const educators: { name: string; role: string; href?: string; photo: string; crayon: string }[] = [
-  { name: 'Alina', role: 'Babies room educator', href: '/rooms/babies', photo: 'alina', crayon: 'purple' },
-  { name: 'Mayra', role: 'Toddlers room educator', href: '/rooms/toddlers', photo: 'mayra', crayon: 'orange' },
-  { name: 'Thani', role: 'Toddlers room educator', href: '/rooms/toddlers', photo: 'thani', crayon: 'red' },
-  { name: 'Farheena', role: 'Preschool room educator', href: '/rooms/preschool', photo: 'farheena', crayon: 'blue' },
-  { name: 'Tamara', role: 'Educator', photo: 'tamara', crayon: 'purple' },
+// Our educators, all with the same title.
+const educators: { name: string; photo: string; crayon: string }[] = [
+  { name: 'Alina', photo: 'alina', crayon: 'purple' },
+  { name: 'Mayra', photo: 'mayra', crayon: 'orange' },
+  { name: 'Thani', photo: 'thani', crayon: 'red' },
+  { name: 'Farheena', photo: 'farheena', crayon: 'blue' },
+  { name: 'Tamara', photo: 'tamara', crayon: 'purple' },
 ];
 ---
 
@@ -76,7 +76,7 @@ const educators: { name: string; role: string; href?: string; photo: string; cra
               <PaintingArt photo={educator.photo} sizes="(max-width: 860px) 90vw, 340px" />
               <figcaption>
                 <span class="hs-tape">{educator.name}</span>
-                <p class="hs-painting__caption">{educator.href ? <a href={educator.href}>{educator.role}</a> : educator.role}</p>
+                <p class="hs-painting__caption">Educator</p>
               </figcaption>
             </figure>
           </li>
