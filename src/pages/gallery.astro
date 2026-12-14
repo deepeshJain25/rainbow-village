@@ -5,25 +5,26 @@ import Photo from '../components/Photo.astro';
 import Layout from '../layouts/Layout.astro';
 
 // Photos not used elsewhere on the site, by filter. A filter only shows once it has photos (no food photos yet).
-const photos = [
+// Photos show whole. `square` ones are cropped to their subject; where the crop sits is set by `focus` in photos.ts.
+const photos: { cat: string; photo: string; square?: boolean; caption: string; crayon: 'purple' | 'orange' | 'blue' | 'red' }[] = [
   { cat: 'rooms', photo: 'toddlers-our-family-wall', caption: 'The "Our Family" wall in the toddlers room', crayon: 'purple' },
-  { cat: 'garden', photo: 'outdoor-playhouse-slide', caption: 'Slides and a playhouse in our outdoor play area', crayon: 'blue' },
-  { cat: 'art', photo: 'toddlers-tea-party', caption: 'A tea party set for pretend play', crayon: 'red' },
-  { cat: 'rooms', photo: 'babies-cots', caption: 'Cots by the window in the babies sleep room', crayon: 'orange' },
+  { cat: 'garden', photo: 'outdoor-playhouse-slide', square: true, caption: 'Slides and a playhouse in our outdoor play area', crayon: 'blue' },
+  { cat: 'art', photo: 'toddlers-tea-party', square: true, caption: 'A tea party set for pretend play', crayon: 'red' },
+  { cat: 'rooms', photo: 'babies-cots', square: true, caption: 'Cots by the window in the babies sleep room', crayon: 'orange' },
   { cat: 'art', photo: 'toddlers-art-door', caption: "Children's tree paintings by the toddlers room door", crayon: 'purple' },
-  { cat: 'garden', photo: 'outdoor-climbing-frame', caption: 'Climbing frames and balance beams outside', crayon: 'blue' },
-  { cat: 'rooms', photo: 'toddlers-soft-toys', caption: 'Soft toys lined up under the toddlers room windows', crayon: 'red' },
+  { cat: 'garden', photo: 'outdoor-climbing-frame', square: true, caption: 'Climbing frames and balance beams outside', crayon: 'blue' },
+  { cat: 'rooms', photo: 'toddlers-soft-toys', square: true, caption: 'Soft toys lined up under the toddlers room windows', crayon: 'red' },
   { cat: 'art', photo: 'babies-puppets', caption: 'Puppets and books on the soft mat in the babies room', crayon: 'orange' },
-  { cat: 'rooms', photo: 'preschool-tables', caption: 'A preschool table set for the day', crayon: 'purple' },
-  { cat: 'garden', photo: 'outdoor-cubby', caption: 'A cubby house in the outdoor play area', crayon: 'blue' },
-  { cat: 'art', photo: 'babies-play-kitchen', caption: 'A play kitchen and washing machine in the babies room', crayon: 'red' },
-  { cat: 'rooms', photo: 'toddlers-sunflower-corner', caption: 'Toys and a big sunflower by the toddlers room window', crayon: 'orange' },
+  { cat: 'rooms', photo: 'preschool-tables', square: true, caption: 'A preschool table set for the day', crayon: 'purple' },
+  { cat: 'garden', photo: 'outdoor-cubby', square: true, caption: 'A cubby house in the outdoor play area', crayon: 'blue' },
+  { cat: 'art', photo: 'babies-play-kitchen', square: true, caption: 'A play kitchen and washing machine in the babies room', crayon: 'red' },
+  { cat: 'rooms', photo: 'toddlers-sunflower-corner', square: true, caption: 'Toys and a big sunflower by the toddlers room window', crayon: 'orange' },
   { cat: 'art', photo: 'rainbow-wall', caption: 'Our rainbow wall', crayon: 'purple' },
-  { cat: 'rooms', photo: 'toddlers-tv-corner', caption: 'Toy shelves in the toddlers room', crayon: 'blue' },
-  { cat: 'art', photo: 'babies-rug', caption: 'A bird and crocodile rug in the babies room', crayon: 'red' },
-  { cat: 'garden', photo: 'garden-native-pots', caption: 'Native plants in pots along our garden fence', crayon: 'red' },
+  { cat: 'rooms', photo: 'toddlers-tv-corner', square: true, caption: 'Toy shelves in the toddlers room', crayon: 'blue' },
+  { cat: 'art', photo: 'babies-rug', square: true, caption: 'A bird and crocodile rug in the babies room', crayon: 'red' },
+  { cat: 'garden', photo: 'garden-native-pots', square: true, caption: 'Native plants in pots along our garden fence', crayon: 'red' },
   { cat: 'rooms', photo: 'entrance-street-library', caption: 'Our little street library at the front gate', crayon: 'orange' },
-] as const;
+];
 
 const allFilters = [
   { id: 'all', label: 'All' },
@@ -57,7 +58,7 @@ const filters = allFilters.filter((filter) => filter.id === 'all' || photos.some
       </div>
       <div class="rv-wall">
         {photos.map((photo) => (
-          <div data-cat={photo.cat}><Photo caption={photo.caption} photo={photo.photo} crayon={photo.crayon} sizes="(max-width: 860px) 90vw, 360px" /></div>
+          <div data-cat={photo.cat} data-square={photo.square}><Photo caption={photo.caption} photo={photo.photo} crayon={photo.crayon} sizes="(max-width: 860px) 90vw, 360px" /></div>
         ))}
       </div>
     </div>

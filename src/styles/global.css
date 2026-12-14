@@ -909,6 +909,9 @@ main { overflow-x: clip; }
 /* our team */
 .rv-team { flex-wrap: wrap; row-gap: var(--space-16); }
 .rv-team > * { flex: 1 1 240px; }
+/* three cards to a row, with a part-filled last row centred at the same card size */
+.rv-team--threes { justify-content: center; }
+.rv-team--threes > * { flex: 0 1 30%; }
 .rv-team .hs-painting__art { height: 300px; }
 .rv-initials { display: grid; place-items: center; height: 140px; font-family: var(--font-display); font-size: 52px; line-height: 56px; margin-bottom: var(--space-4); }
 .hs-painting .rv-team-quote { font-size: 15px; line-height: 24px; color: var(--art-ink); margin-top: var(--space-2); }
@@ -936,12 +939,11 @@ main { overflow-x: clip; }
 .rv-wall > :nth-child(3n+1) { transform: rotate(var(--tilt-left)); }
 .rv-wall > :nth-child(3n+2) { transform: rotate(var(--tilt-slight)); }
 .rv-wall > :nth-child(3n) { transform: rotate(var(--tilt-right)); }
-.rv-wall > :nth-child(2n) .hs-painting__art { height: 240px; }
-.rv-wall > :nth-child(5n) .hs-painting__art { height: 180px; }
 .rv-wall .hs-painting::before, .rv-wall .hs-painting::after { display: none; }
 /* a real photo in the gallery shows whole, at its own shape, instead of cropped to a set height */
 .rv-wall > * .hs-painting__art:has(img) { height: auto; }
 .rv-wall .hs-painting__art img { position: static; display: block; height: auto; }
+.rv-wall > [data-square] .hs-painting__art img { aspect-ratio: 1; }
 
 /* map placeholder */
 .rv-map { display: grid; place-items: center; min-height: 240px; padding: var(--space-8); background: var(--sky-soft); text-align: center; }
@@ -957,7 +959,8 @@ main { overflow-x: clip; }
 .rv-footer__col .hs-crayons { justify-self: start; margin-bottom: var(--space-4); }
 .hs .rv-footer__heading { font-family: var(--font-display); font-size: 24px; line-height: 32px; margin-bottom: var(--space-2); }
 .rv-footer__links { display: grid; gap: var(--space-1); font-size: 15px; line-height: 24px; }
-.rv-footer__pages { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); }
+/* 16 links read down two columns of 8, which keeps all the room links together in the first */
+.rv-footer__pages { grid-template: repeat(8, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; column-gap: var(--space-4); }
 .hs .rv-footer__legal { margin: var(--space-8) auto 0; font-size: 15px; line-height: 24px; color: var(--ink-soft); }
 
 /* mobile: sticky book and call bar */

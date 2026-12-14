@@ -21,11 +21,13 @@ interface Member {
 const leaders = Object.values(import.meta.glob<Member>('../content/team/*.json', { eager: true, import: 'default' }))
   .sort((a, b) => a.order - b.order);
 
-// The educator responsible for each room, in room order: babies, toddlers, preschool.
-const roomLeaders = [
-  { name: 'Alina', room: 'Babies room leader', href: '/rooms/babies', photo: 'alina', crayon: 'purple' },
-  { name: 'Mayra', room: 'Toddlers room leader', href: '/rooms/toddlers', photo: 'mayra', crayon: 'orange' },
-  { name: 'Farheena', room: 'Preschool room leader', href: '/rooms/preschool', photo: 'farheena', crayon: 'blue' },
+// Our educators, in room order: babies, toddlers, preschool, then anyone who works across rooms (no href).
+const educators: { name: string; role: string; href?: string; photo: string; crayon: string }[] = [
+  { name: 'Alina', role: 'Babies room educator', href: '/rooms/babies', photo: 'alina', crayon: 'purple' },
+  { name: 'Mayra', role: 'Toddlers room educator', href: '/rooms/toddlers', photo: 'mayra', crayon: 'orange' },
+  { name: 'Thani', role: 'Toddlers room educator', href: '/rooms/toddlers', photo: 'thani', crayon: 'red' },
+  { name: 'Farheena', role: 'Preschool room educator', href: '/rooms/preschool', photo: 'farheena', crayon: 'blue' },
+  { name: 'Tamara', role: 'Educator', photo: 'tamara', crayon: 'purple' },
 ];
 ---
 
@@ -66,15 +68,15 @@ const roomLeaders = [
 
   <section class="hs-ground rv-section rv-section--flush" data-theme="crayon">
     <div class="rv-wrap rv-stack-lg">
-      <h2 class="hs-title">Our room leaders</h2>
-      <ul class="hs-line rv-team">
-        {roomLeaders.map((leader) => (
+      <h2 class="hs-title">Our educators</h2>
+      <ul class="hs-line rv-team rv-team--threes">
+        {educators.map((educator) => (
           <li>
-            <figure class={`hs-painting rv-photo hs-painting--${leader.crayon}`} data-theme="crayon">
-              <PaintingArt photo={leader.photo} sizes="(max-width: 860px) 90vw, 340px" />
+            <figure class={`hs-painting rv-photo hs-painting--${educator.crayon}`} data-theme="crayon">
+              <PaintingArt photo={educator.photo} sizes="(max-width: 860px) 90vw, 340px" />
               <figcaption>
-                <span class="hs-tape">{leader.name}</span>
-                <p class="hs-painting__caption"><a href={leader.href}>{leader.room}</a></p>
+                <span class="hs-tape">{educator.name}</span>
+                <p class="hs-painting__caption">{educator.href ? <a href={educator.href}>{educator.role}</a> : educator.role}</p>
               </figcaption>
             </figure>
           </li>
